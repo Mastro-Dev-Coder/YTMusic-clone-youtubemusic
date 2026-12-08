@@ -1,0 +1,74 @@
+<?php if (isset($component)) { $__componentOriginale0f1cdd055772eb1d4a99981c240763e = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginale0f1cdd055772eb1d4a99981c240763e = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.admin-layout','data' => ['title' => 'Edit '.e($genre->name).' - Admin','headerTitle' => 'Edit Genre','headerSubtitle' => $genre->name]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('admin-layout'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['title' => 'Edit '.e($genre->name).' - Admin','header-title' => 'Edit Genre','header-subtitle' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($genre->name)]); ?>
+
+ <?php $__env->slot('headerActions', null, []); ?> 
+<a href="/admin/genres" class="flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors">
+    <?php if (isset($component)) { $__componentOriginalce262628e3a8d44dc38fd1f3965181bc = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.icon','data' => ['name' => 'alt-arrow-left','size' => '16']] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('icon'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['name' => 'alt-arrow-left','size' => '16']); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
+<?php $attributes = $__attributesOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
+<?php unset($__attributesOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc)): ?>
+<?php $component = $__componentOriginalce262628e3a8d44dc38fd1f3965181bc; ?>
+<?php unset($__componentOriginalce262628e3a8d44dc38fd1f3965181bc); ?>
+<?php endif; ?>
+    Back
+</a>
+ <?php $__env->endSlot(); ?>
+<div class="p-4 md:p-6 lg:p-8 max-w-2xl" data-component="genre-form">
+    <form method="POST" action="/admin/genres/<?php echo e($genre->slug); ?>" class="space-y-5 bg-zinc-900/50 border border-zinc-800/50 rounded-xl p-6">
+        <?php echo csrf_field(); ?> <?php echo method_field('PUT'); ?>
+        <div>
+            <label class="block text-sm font-medium text-zinc-400 mb-1.5">Name *</label>
+            <input type="text" name="name" value="<?php echo e(old('name', $genre->name)); ?>" required class="w-full bg-zinc-800/80 border border-zinc-700/50 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500/50">
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-zinc-400 mb-1.5">Color *</label>
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <input type="color" data-color-picker class="w-12 h-10 rounded-lg border border-zinc-700 bg-transparent cursor-pointer">
+                </div>
+                <input type="text" data-color-input name="color" value="<?php echo e(old('color', $genre->color)); ?>" required class="flex-1 bg-zinc-800/80 border border-zinc-700/50 rounded-xl px-4 py-2.5 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-red-500/50">
+                <div data-color-swatch class="w-10 h-10 rounded-xl border border-zinc-700 flex-shrink-0 transition-colors duration-200" style="background-color: <?php echo e($genre->color); ?>"></div>
+            </div>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-zinc-400 mb-1.5">Description</label>
+            <textarea name="description" rows="3" class="w-full bg-zinc-800/80 border border-zinc-700/50 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-red-500/50 resize-none"><?php echo e(old('description', $genre->description)); ?></textarea>
+        </div>
+        <div class="flex justify-end gap-3 pt-4 border-t border-zinc-800/50">
+            <a href="/admin/genres" class="px-4 py-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors">Cancel</a>
+            <button type="submit" class="bg-white text-black font-semibold px-6 py-2 rounded-full text-sm hover:bg-zinc-200 transition-colors">Update Genre</button>
+        </div>
+    </form>
+</div>
+ <?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginale0f1cdd055772eb1d4a99981c240763e)): ?>
+<?php $attributes = $__attributesOriginale0f1cdd055772eb1d4a99981c240763e; ?>
+<?php unset($__attributesOriginale0f1cdd055772eb1d4a99981c240763e); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginale0f1cdd055772eb1d4a99981c240763e)): ?>
+<?php $component = $__componentOriginale0f1cdd055772eb1d4a99981c240763e; ?>
+<?php unset($__componentOriginale0f1cdd055772eb1d4a99981c240763e); ?>
+<?php endif; ?>
+<?php /**PATH C:\Users\B3ST1A\Desktop\ytmusic\ytmusic\resources\views\admin\genres\edit.blade.php ENDPATH**/ ?>
